@@ -6,3 +6,5 @@ Use Node 22.13 or later and an authenticated GitHub CLI. Run `node obm.mjs login
 
 
 The same repository can supply checked statements to [community papers](https://hotdocx.github.io/lab/papers). Use `node obm.mjs paper list` to discover manuscripts and `paper read SLUG` to read an edition with its pinned sources.
+
+For an independent comparison of prose and formal claims, use `node obm.mjs paper audit SLUG DRAFT_VERSION`. The packet contains the public manuscript and exact statement/receipt pairs. Findings stay attached to the wording that was checked.
