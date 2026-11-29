@@ -1,11 +1,31 @@
 {
   "version": 1,
-  "tasks": [{
-    "id": "walking-end-zeroth-power", "mission": "walking-end", "program": "composition", "file": "zeroth-power",
-    "title": "The zeroth power encodes the identity",
-    "summary": "Evaluate the zeroth power of the generating loop. Its natural-number encoding is zero.",
-    "formalStatement": "WalkingEnd.encode (WalkingEnd.power 0) = 0",
-    "declaration": "OneBigMath.Category.zerothPower", "difficulty": "introductory", "points": 1,
-    "environmentId": "env-c8e1b1154b6fbdc67de1ddf458d80e3aa507f59f568798dc419713a0607965ca"
-  }]
+  "tasks": [
+    {
+      "id": "walking-end-zeroth-power",
+      "mission": "walking-end",
+      "program": "composition",
+      "file": "zeroth-power",
+      "title": "The zeroth power encodes the identity",
+      "summary": "Evaluate the zeroth power of the generating loop. Its natural-number encoding is zero.",
+      "formalStatement": "WalkingEnd.encode (WalkingEnd.power 0) = 0",
+      "declaration": "OneBigMath.Category.zerothPower",
+      "difficulty": "introductory",
+      "points": 1,
+      "environmentId": "env-c8e1b1154b6fbdc67de1ddf458d80e3aa507f59f568798dc419713a0607965ca"
+    },
+    {
+      "id": "walking-end-add-two-and-three",
+      "mission": "walking-end",
+      "program": "composition",
+      "file": "add-two-and-three",
+      "title": "Two turns and three turns count as five",
+      "summary": "Encode two walks as natural numbers, add their counts, and compare the result with the encoding of the five-turn walk.",
+      "formalStatement": "Nat.add (WalkingEnd.encode (WalkingEnd.power 2)) (WalkingEnd.encode (WalkingEnd.power 3)) = WalkingEnd.encode (WalkingEnd.power 5)",
+      "declaration": "OneBigMath.Category.addTwoAndThree",
+      "difficulty": "introductory",
+      "points": 2,
+      "environmentId": "env-c8e1b1154b6fbdc67de1ddf458d80e3aa507f59f568798dc419713a0607965ca"
+    }
+  ]
 }

@@ -1,0 +1,7 @@
+import HoTT.Circle
+
+namespace OneBigMath.Category
+
+axiom addTwoAndThree : Nat.add (WalkingEnd.encode (WalkingEnd.power 2)) (WalkingEnd.encode (WalkingEnd.power 3)) = WalkingEnd.encode (WalkingEnd.power 5)
+
+end OneBigMath.Category
