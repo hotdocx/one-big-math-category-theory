@@ -1,0 +1,7 @@
+import HoTT.Circle
+
+namespace OneBigMath.Category
+
+axiom zerothPower : WalkingEnd.encode (WalkingEnd.power 0) = 0
+
+end OneBigMath.Category
