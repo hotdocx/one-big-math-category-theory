@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "src-75195241548d5af2af8bf65ef5841809",
+      "file": "src-75195241548d5af2af8bf65ef5841809",
+      "mission": "arxiv-formalization",
+      "program": "category-theory",
+      "title": "The left identity law for a directed arrow",
+      "summary": "For an arrow f from x to y in an internal strict category, composing with the identity of its target leaves f unchanged.",
+      "formalStatement": "import HoTT.Circle\n\nnamespace Source.Category\n\naxiom leftUnit (A : StrictCat 0) (x y : Obj A) (f : Hom A x y) : (idCell y) ∘ f = f\n\nend Source.Category",
+      "declaration": "Source.Category.leftUnit",
+      "points": 1,
+      "difficulty": "introductory",
+      "environmentId": "env-c8e1b1154b6fbdc67de1ddf458d80e3aa507f59f568798dc419713a0607965ca",
+      "prerequisites": [],
+      "sourceUnit": "75195241-548d-5af2-af8b-f65ef5841809"
+    }
+  ]
+}

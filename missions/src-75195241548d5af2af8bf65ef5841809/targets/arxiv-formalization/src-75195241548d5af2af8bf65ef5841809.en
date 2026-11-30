@@ -1,0 +1,7 @@
+import HoTT.Circle
+
+namespace Source.Category
+
+axiom leftUnit (A : StrictCat 0) (x y : Obj A) (f : Hom A x y) : (idCell y) ∘ f = f
+
+end Source.Category

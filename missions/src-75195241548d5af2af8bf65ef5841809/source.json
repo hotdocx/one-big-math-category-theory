@@ -1,0 +1,13 @@
+{
+  "project": "c20cbc88-b101-41ce-bac5-b43ba918e7f2",
+  "edition": "0903.0340v3",
+  "title": "Physics, Topology, Logic and Computation: A Rosetta Stone",
+  "sourceDigest": "b76c9b205d58b31af39c4876e2b7f13574c4ec90b0e12a42d3ce05a699cba52d",
+  "locator": "§2.2, Definition 1, identity clause on PDF page 6 (definition starts on page 5).",
+  "relation": "specialization",
+  "interpretation": "For an arrow f from x to y in an internal strict category, composing with the identity of its target leaves f unchanged.",
+  "assumptions": "A is a level-zero strict higher category in Endash. We use its objects and directed one-cells and its strict unit law. This covers one side of the identity clause in Definition 1.",
+  "author": "One Big Math pilot editor",
+  "reviewer": "Hotdocx pilot reader",
+  "review": "The left unit equation is the target-object identity in the cited clause. The Endash file quantifies over two objects and a directed arrow in an internal strict category. This is a scoped interpretation of the equation."
+}

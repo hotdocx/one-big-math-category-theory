@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "src-4dacc56022715d9b99a799f5975594bc",
+      "file": "src-4dacc56022715d9b99a799f5975594bc",
+      "mission": "arxiv-formalization",
+      "program": "category-theory",
+      "title": "The right identity law for a directed arrow",
+      "summary": "For an arrow f from x to y in an internal strict category, composing with the identity of its source leaves f unchanged.",
+      "formalStatement": "import HoTT.Circle\n\nnamespace Source.Category\n\naxiom rightUnit (A : StrictCat 0) (x y : Obj A) (f : Hom A x y) : f ∘ idCell x = f\n\nend Source.Category",
+      "declaration": "Source.Category.rightUnit",
+      "points": 1,
+      "difficulty": "introductory",
+      "environmentId": "env-c8e1b1154b6fbdc67de1ddf458d80e3aa507f59f568798dc419713a0607965ca",
+      "prerequisites": [],
+      "sourceUnit": "4dacc560-2271-5d9b-99a7-99f5975594bc"
+    }
+  ]
+}
