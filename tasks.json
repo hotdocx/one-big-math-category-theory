@@ -27,5 +27,42 @@
       "points": 2,
       "environmentId": "env-c8e1b1154b6fbdc67de1ddf458d80e3aa507f59f568798dc419713a0607965ca"
     }
+  ],
+  "missions": [
+    {
+      "slug": "arxiv-formalization",
+      "title": "Formalize the arXiv",
+      "subject": "Category theory and algebraic geometry",
+      "phase": "active",
+      "state": "Research program",
+      "summary": "Choose an article and turn one precise passage into a checked Endash artifact.",
+      "description": "Readers record the source edition, hypotheses and intended scope. A second participant reviews the translation before a registered repository opens the proof task.",
+      "programs": [
+        {
+          "slug": "category-theory",
+          "title": "Category theory papers",
+          "text": "Work through definitions, constructions and theorems in arXiv math.CT."
+        },
+        {
+          "slug": "algebraic-geometry",
+          "title": "Algebraic geometry papers",
+          "text": "Make schemes, morphisms and finite examples from arXiv math.AG computational."
+        }
+      ]
+    }
+  ],
+  "sourceLanes": [
+    {
+      "id": "category-theory",
+      "mission": "arxiv-formalization",
+      "program": "category-theory",
+      "category": "math.CT"
+    },
+    {
+      "id": "algebraic-geometry",
+      "mission": "arxiv-formalization",
+      "program": "algebraic-geometry",
+      "category": "math.AG"
+    }
   ]
 }

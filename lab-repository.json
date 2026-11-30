@@ -4,7 +4,8 @@
   "branch": "main",
   "coordinator": false,
   "missions": [
-    "walking-end"
+    "walking-end",
+    "arxiv-formalization"
   ],
   "state": "active"
 }
