@@ -29,6 +29,7 @@ if(cmd==="check-one"){
       if(!uuid.test(u.id)||u.task.id!==id||u.task.file!==id||u.task.sourceUnit!==u.id||!repo.missions.includes(u.task.mission)||
          !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(u.task.mission)||typeof u.source!=="string"||Buffer.byteLength(u.source)>65536||sha(u.source)!==u.sha256)throw Error("Unexpected source packet.");
       const child=spawnSync(process.execPath,["--max-old-space-size=512","--permission","--allow-fs-read="+resolve("."),self,"check-one"],{input:JSON.stringify(u),encoding:"utf8",timeout:65000,maxBuffer:100000,env:{LANG:"C.UTF-8"}});
+      if(child.error?.code==="ETIMEDOUT"){declined.push({id:u.id,sha:u.sha256,message:"Qualification exceeded the 65-second admission budget. Split the declaration into smaller units and propose it again."});continue;}
       if(child.error||child.status!==0){console.warn("Qualification interrupted for",u.id);continue;}
       const out=JSON.parse(child.stdout);if(out.ok)qualified.push(u);else declined.push({id:u.id,sha:u.sha256,message:out.message});
     }
@@ -68,7 +69,7 @@ if(cmd==="check-one"){
     }
     if(!/^[0-9a-f]{40}$/.test(commit??""))throw Error("Repository admission did not return an exact commit.");
     // GITHUB_TOKEN commits do not start push workflows. Dispatch the normal signed publisher explicitly.
-    execFileSync("gh",["workflow","run","publish-missions.yml","--repo",repo.name,"--ref",repo.branch],{stdio:["ignore","pipe","pipe"],timeout:45000});
+    execFileSync("gh",["workflow","run","publish-missions.yml","--repo",repo.name,"--ref",repo.branch,"-f","source_units="+qualified.map(u=>u.id).join(","),"-f","source_commit="+commit],{stdio:["ignore","pipe","pipe"],timeout:45000});
     console.log("Admitted",qualified.length,"source targets in",commit);
   }else throw Error("Choose qualify or publish.");
 }
