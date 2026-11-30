@@ -26,7 +26,7 @@ if(cmd==="check-one"){
     if(!Array.isArray(units)||units.length>8)throw Error("Invalid admission batch.");
     for(const u of units){
       const id="src-"+String(u.id).replaceAll("-","");
-      if(!uuid.test(u.id)||u.task.id!==id||u.task.file!==id||u.task.sourceUnit!==u.id||!repo.missions.includes(u.task.mission)||
+      if(!uuid.test(u.id)||u.task.id!==id||u.task.file!==id||u.task.sourceUnit!==u.id||(!repo.coordinator&&!repo.missions.includes(u.task.mission))||
          !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(u.task.mission)||typeof u.source!=="string"||Buffer.byteLength(u.source)>65536||sha(u.source)!==u.sha256)throw Error("Unexpected source packet.");
       const child=spawnSync(process.execPath,["--max-old-space-size=512","--permission","--allow-fs-read="+resolve("."),self,"check-one"],{input:JSON.stringify(u),encoding:"utf8",timeout:65000,maxBuffer:100000,env:{LANG:"C.UTF-8"}});
       if(child.error?.code==="ETIMEDOUT"){declined.push({id:u.id,sha:u.sha256,message:"Qualification exceeded the 65-second admission budget. Split the declaration into smaller units and propose it again."});continue;}
